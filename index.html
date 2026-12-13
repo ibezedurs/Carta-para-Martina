@@ -1,0 +1,264 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Martina ❤️</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&display=swap');
+
+*{box-sizing:border-box}
+body{
+  margin:0;
+  min-height:100vh;
+  background:#171513;
+  color:#49372e;
+  font-family:'Cormorant Garamond',serif;
+  overflow-x:hidden;
+}
+#intro{
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  background:radial-gradient(circle,#514039,#171513 75%);
+  padding:24px;
+}
+.hint{color:#e8d9c8;font-size:17px;margin-top:35px;letter-spacing:2px}
+.envelope{
+  width:min(82vw,360px);
+  height:230px;
+  position:relative;
+  cursor:pointer;
+  filter:drop-shadow(0 18px 22px #0008);
+  perspective:900px;
+}
+.env-back{position:absolute;inset:0;background:#d8c3a3;border-radius:5px}
+.env-front{
+  position:absolute;inset:0;
+  background:#ead9bd;
+  clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%);
+}
+.flap{
+  position:absolute;inset:0;
+  background:#c9ae8b;
+  clip-path:polygon(0 0,100% 0,50% 61%);
+  transform-origin:top;
+  transition:transform 1s ease;
+  z-index:3;
+}
+.seal{
+  position:absolute;z-index:4;
+  top:50%;left:50%;
+  transform:translate(-50%,-20%);
+  width:67px;height:67px;border-radius:50%;
+  display:grid;place-items:center;
+  background:#873d42;color:#f8e9dc;
+  font-size:32px;
+  box-shadow:0 3px 8px #51302c88;
+}
+.envelope.open .flap{transform:rotateX(180deg);z-index:0}
+.envelope.open .seal{opacity:0;transition:opacity .3s}
+#book{display:none;min-height:100vh;padding:25px 14px 45px}
+.paper{
+  display:none;
+  position:relative;
+  max-width:650px;
+  min-height:75vh;
+  margin:0 auto;
+  padding:38px 27px 32px;
+  background:#f3e8d5;
+  border:1px solid #d5c1a2;
+  box-shadow:0 15px 50px #0008;
+  animation:appear .8s ease both;
+}
+.paper.active{display:flex;flex-direction:column}
+.paper:before{
+  content:"";
+  position:absolute;inset:9px;
+  border:1px solid #d9c6a9;
+  pointer-events:none;
+}
+h1{
+  font-family:'Great Vibes',cursive;
+  font-weight:400;
+  font-size:43px;
+  text-align:center;
+  color:#86464a;
+  margin:8px 0 22px;
+}
+p{
+  font-size:21px;
+  line-height:1.48;
+  margin:0 0 17px;
+  text-align:left;
+}
+.page2 p{text-align:center}
+.page2 h1{font-size:38px}
+.question{
+  font-family:'Great Vibes',cursive;
+  font-size:46px;
+  color:#873e48;
+  line-height:1.25;
+  margin-top:25px;
+}
+.page3{justify-content:center}
+.page3 p{text-align:center}
+.signature{
+  font-family:'Great Vibes',cursive;
+  font-size:39px;
+  color:#873e48;
+  text-align:center;
+  margin-top:24px;
+}
+.nav{
+  position:relative;
+  z-index:2;
+  display:block;
+  margin:25px 0 0 auto;
+  padding:11px 20px;
+  border:1px solid #9a6c61;
+  border-radius:3px;
+  background:#873e48;
+  color:#fff5e8;
+  font-family:inherit;
+  font-size:19px;
+  cursor:pointer;
+}
+.nav:active{transform:scale(.97)}
+.lilies{width:100%;max-width:330px;height:190px;margin:12px auto 0;display:block}
+@keyframes appear{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
+#ending{
+  display:none;
+  position:fixed;inset:0;
+  background:#000;
+  z-index:20;
+}
+canvas{position:absolute;inset:0;width:100%;height:100%}
+@media(min-width:600px){
+  .paper{padding:55px 60px}
+  p{font-size:23px}
+}
+</style>
+</head>
+<body>
+
+<section id="intro">
+  <div class="envelope" id="envelope" onclick="openLetter()">
+    <div class="env-back"></div>
+    <div class="env-front"></div>
+    <div class="flap"></div>
+    <div class="seal">♥</div>
+  </div>
+  <div class="hint">Pulsa el corazón para abrir</div>
+</section>
+
+<main id="book">
+  <section class="paper active" id="page1">
+    <h1>Para Martina...</h1>
+    <p>Martina, nos conocemos desde verano, en una extraña aplicación para conocer gente. Te vi y me llamaste muchísimo la atención. Te escribí un 7 de agosto y tú respondiste el 10 de agosto, así que supongo que ese día nos conocimos.</p>
+    <p>En el momento que empezamos a hablar supe que había conexión. No tuve esos momentos incómodos ni sentí falta de tema de conversación. Siempre hemos hablado y hablado sin parar, sin dificultad alguna, como si nos conociéramos de toda la vida.</p>
+    <p>Contigo me siento como en casa. Es una comodidad que no he sentido nunca con nadie y la verdad que hasta me asusta, no por nada malo, sino porque me da más miedo equivocarme contigo y cagarla.</p>
+    <p>Eres especial, de verdad. Eres una chica maravillosa y cualquiera moriría por estar contigo. Eres espectacular en todos los sentidos; incluso las partes imperfectas de ti solo te hacen ser una humana más perfecta.</p>
+    <p>Me disculpo por aquella vez que me alejé de ti. Quise hacer las cosas bien y no avanzar mientras yo no estuviera listo. Tampoco lo hice de una buena manera y acabé haciéndote daño. Gracias por no haberte olvidado de mí y haberme dado una segunda oportunidad. Te prometo que no tendrás que darme una tercera.</p>
+    <p>Pase lo que pase estaré para ti siempre que me necesites y espero que sepas que te quiero muchote, pitufa.</p>
+    <button class="nav" onclick="showPage(2)">Pasar página →</button>
+  </section>
+
+  <section class="paper page2" id="page2">
+    <h1>Martina Pérez Ojeda</h1>
+    <p>Eres la chica más maravillosa que he conocido jamás, eres lo mejor que me ha pasado este año y gracias a ti sé qué se siente cuando conectas con alguien genuinamente.</p>
+    <p>Llevo tiempo queriendo preguntar esto, pero quería dejar pasar el tiempo y hacerlo de una manera original.</p>
+
+    <svg class="lilies" viewBox="0 0 340 190" xmlns="http://www.w3.org/2000/svg">
+      <g fill="none" stroke="#64734f" stroke-width="3" stroke-linecap="round">
+        <path d="M170 185 Q165 110 105 35 M170 185 Q180 110 235 25 M170 185 Q150 120 165 55"/>
+        <path d="M150 140 Q105 100 75 120 Q105 150 150 140Z" fill="#84916a"/>
+        <path d="M185 130 Q225 90 265 105 Q235 140 185 130Z" fill="#84916a"/>
+      </g>
+      <g fill="#fffaf0" stroke="#cbbba6" stroke-width="1.5">
+        <path d="M105 35 C65 20 65 65 105 78 C145 65 145 20 105 35Z"/>
+        <path d="M105 35 C90 0 125 0 105 35 C140 20 155 55 105 78 C55 55 70 20 105 35Z"/>
+        <path d="M235 25 C195 10 195 55 235 68 C275 55 275 10 235 25Z"/>
+        <path d="M235 25 C220 -10 255 -10 235 25 C270 10 285 45 235 68 C185 45 200 10 235 25Z"/>
+        <path d="M165 55 C130 40 130 82 165 95 C200 82 200 40 165 55Z"/>
+        <path d="M165 55 C150 20 180 20 165 55 C195 40 210 75 165 95 C120 75 135 40 165 55Z"/>
+      </g>
+      <g fill="#d8a65d">
+        <circle cx="105" cy="48" r="4"/><circle cx="235" cy="38" r="4"/><circle cx="165" cy="68" r="4"/>
+      </g>
+    </svg>
+
+    <p class="question">Martina, ¿quieres ser mi novia?</p>
+    <button class="nav" onclick="showPage(3)">Pasar página →</button>
+  </section>
+
+  <section class="paper page3" id="page3">
+    <h1>Y, por último...</h1>
+    <p>Quiero agradecerte todo, sea cual sea tu respuesta.</p>
+    <p>Muchas gracias por todo, me has hecho muy feliz y espero haberte hecho igual de feliz.</p>
+    <div class="signature">Te quiero ❤️</div>
+    <button class="nav" onclick="finishLetter()">Terminar</button>
+  </section>
+</main>
+
+<div id="ending"><canvas id="canvas"></canvas></div>
+
+<script>
+function openLetter(){
+  const env=document.getElementById('envelope');
+  env.classList.add('open');
+  setTimeout(()=>{
+    document.getElementById('intro').style.display='none';
+    document.getElementById('book').style.display='block';
+  },1100);
+}
+function showPage(n){
+  document.querySelectorAll('.paper').forEach(p=>p.classList.remove('active'));
+  const next=document.getElementById('page'+n);
+  next.classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function finishLetter(){
+  const ending=document.getElementById('ending');
+  ending.style.display='block';
+  const canvas=document.getElementById('canvas');
+  const ctx=canvas.getContext('2d');
+  canvas.width=innerWidth*devicePixelRatio;
+  canvas.height=innerHeight*devicePixelRatio;
+  ctx.scale(devicePixelRatio,devicePixelRatio);
+  const particles=[];
+  const colors=['#f5d6d0','#d9b78c','#fff0d9','#ad6870','#ffffff'];
+  for(let i=0;i<180;i++){
+    const angle=Math.random()*Math.PI*2;
+    const speed=1+Math.random()*6;
+    particles.push({
+      x:innerWidth/2,y:innerHeight/2,
+      vx:Math.cos(angle)*speed,vy:Math.sin(angle)*speed,
+      life:70+Math.random()*50,size:1+Math.random()*3,
+      color:colors[Math.floor(Math.random()*colors.length)]
+    });
+  }
+  let frame=0;
+  function animate(){
+    ctx.clearRect(0,0,innerWidth,innerHeight);
+    particles.forEach(p=>{
+      p.x+=p.vx;p.y+=p.vy;p.vy+=.025;
+      p.vx*=.99;p.vy*=.99;p.life--;
+      ctx.globalAlpha=Math.max(0,p.life/100);
+      ctx.fillStyle=p.color;
+      ctx.beginPath();ctx.arc(p.x,p.y,p.size,0,Math.PI*2);ctx.fill();
+    });
+    ctx.globalAlpha=1;
+    frame++;
+    if(frame<125)requestAnimationFrame(animate);
+    else{ctx.clearRect(0,0,innerWidth,innerHeight);}
+  }
+  animate();
+}
+</script>
+</body>
+  </html>
+  
